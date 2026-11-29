@@ -13,31 +13,40 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
   <style>
+    @font-face {
+      font-family: 'TCHA Gimmick';
+      src: url('./TCHA-GimmickDemo.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
-      --bg-pink: #ffeef4;
-      --bg-mint: #e9fbf3;
-      --bg-cream: #fffbe6;
-      --card-bg: rgba(255, 253, 249, 0.96);
-      --border-soft: #f5d8e2;
+      --bg-pink-deep: #ffc9dc;
+      --bg-pink-mid: #ffb6d0;
+      --bg-mint-soft: #d9f7ec;
+      --bg-cream-soft: #fff4c2;
+      --card-bg: rgba(255, 251, 253, 0.96);
+      --border-soft: #f3c6d6;
       --choco-heading: #4a2c20;
       --text-main: #583c32;
-      --text-muted: #8f746a;
-      --btn-grad: linear-gradient(135deg, #f8a5c2 0%, #90dec6 100%);
-      --glow-shadow: 0 10px 28px rgba(217, 107, 148, 0.14);
+      --text-muted: #8c6d62;
+      --btn-grad: linear-gradient(135deg, #f595b6 0%, #83d8be 100%);
+      --glow-shadow: 0 12px 30px rgba(214, 102, 145, 0.18);
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Quicksand', 'Mitr', sans-serif;
+      font-family: 'TCHA Gimmick', 'Quicksand', 'Mitr', sans-serif;
     }
 
     body {
       background:
-        radial-gradient(circle at 15% 12%, var(--bg-pink) 0%, transparent 48%),
-        radial-gradient(circle at 85% 22%, var(--bg-mint) 0%, transparent 48%),
-        radial-gradient(circle at 50% 92%, var(--bg-cream) 0%, #fffaf2 68%);
+        radial-gradient(circle at 15% 12%, var(--bg-pink-deep) 0%, transparent 52%),
+        radial-gradient(circle at 85% 22%, var(--bg-mint-soft) 0%, transparent 50%),
+        radial-gradient(circle at 50% 92%, var(--bg-cream-soft) 0%, var(--bg-pink-mid) 72%);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
@@ -72,7 +81,7 @@
     }
 
     .login-title {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--choco-heading);
       margin-bottom: 20px;
@@ -85,7 +94,7 @@
 
     .form-group label {
       display: block;
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-muted);
       margin-bottom: 5px;
       padding-left: 4px;
@@ -95,7 +104,7 @@
     .input-field, .textarea-field {
       width: 100%;
       padding: 11px 15px;
-      border: 1.5px solid #f2d5df;
+      border: 1.5px solid #efc5d5;
       border-radius: 18px;
       font-size: 13.5px;
       background: #ffffff;
@@ -104,7 +113,7 @@
     }
 
     .input-field:focus, .textarea-field:focus {
-      border-color: #f69ebe;
+      border-color: #f286ac;
     }
 
     .btn-pink {
@@ -114,16 +123,16 @@
       border: none;
       padding: 12px;
       border-radius: 20px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(217, 107, 148, 0.22);
+      box-shadow: 0 6px 16px rgba(214, 102, 145, 0.24);
       margin-top: 8px;
     }
 
     .error-text {
       color: #c84b76;
-      font-size: 12.5px;
+      font-size: 13px;
       margin-top: 10px;
       display: none;
     }
@@ -149,10 +158,10 @@
     .logout-btn {
       background: #ffffff;
       color: var(--choco-heading);
-      border: 1.5px solid #f2d5df;
+      border: 1.5px solid #efc5d5;
       padding: 6px 14px;
       border-radius: 16px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -168,14 +177,14 @@
     }
 
     .panel-title {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--choco-heading);
       margin-bottom: 13px;
     }
 
     .upload-box {
-      border: 1.5px dashed #f0b9cc;
+      border: 1.5px dashed #eaa6bf;
       border-radius: 20px;
       padding: 13px;
       text-align: center;
@@ -190,7 +199,7 @@
       object-fit: cover;
       margin-bottom: 8px;
       display: block;
-      border: 1.5px solid #f2d5df;
+      border: 1.5px solid #efc5d5;
     }
 
     .preview-profile {
@@ -200,7 +209,7 @@
       object-fit: cover;
       margin: 0 auto 8px;
       display: block;
-      border: 2px solid #8adbc2;
+      border: 2px solid #76d4b8;
     }
 
     .file-btn {
@@ -209,14 +218,14 @@
       color: var(--choco-heading);
       padding: 6px 15px;
       border-radius: 16px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .hl-admin-card {
       background: #ffffff;
-      border: 1.5px dashed #90dec6;
+      border: 1.5px dashed #76d4b8;
       border-radius: 20px;
       padding: 13px;
       margin-bottom: 13px;
@@ -234,7 +243,7 @@
       height: 50px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid #f2d5df;
+      border: 1.5px solid #efc5d5;
       background: #fff9fb;
       flex-shrink: 0;
     }
@@ -250,7 +259,7 @@
       position: relative;
       aspect-ratio: 1;
       border-radius: 12px;
-      border: 1px dashed #f2d5df;
+      border: 1px dashed #efc5d5;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -289,7 +298,7 @@
 
     .review-item {
       background: #ffffff;
-      border: 1px solid #f2d5df;
+      border: 1px solid #efc5d5;
       border-radius: 16px;
       padding: 12px 14px;
       display: flex;
@@ -304,7 +313,7 @@
       color: var(--choco-heading);
       padding: 5px 11px;
       border-radius: 12px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -382,7 +391,7 @@
 
         <div class="form-group">
           <label>หัวข้อไฮไลท์</label>
-          <input type="text" id="highlightHeadingInput" class="input-field" placeholder="Review order 𓂃 ✦ Highlights">
+          <input type="text" id="highlightHeadingInput" class="input-field" placeholder="𓂃 ✦ Highlights">
         </div>
 
         <div class="form-group">
@@ -438,7 +447,7 @@
     const DEFAULT_MUSIC = "https://file.garden/asG8Gt-rqWIpi3II/LUNAR%20Is%20Here%20-%20LUNAR.mp3";
     const DEFAULT_BANNER = "https://files.catbox.moe/30n9tv.jpeg";
     const DEFAULT_PROFILE = "https://files.catbox.moe/xabpak.jpeg";
-    const DEFAULT_BIO = `꒰ 𝐖𝐞𝐥𝐜𝐨𝐦𝐞 𝐝𝐞𝐚𝐫 ꒱\n\nยินดีต้อนรับลูกค้าทุกท่านค่ะ !\nขอบคุณลูกค้าทุกคนที่เลือกใช้บริการร้านเราค่ะ สามารถแวะชมรีวิว หรือฝากรีวิวไว้เป็นกำลังใจให้กันได้เลย`;
+    const DEFAULT_BIO = `꒰ 𝐖𝐞𝐥𝐜𝐨𝐦𝐞 𝐝𝐞𝐚𝐫 ꒱\nยินดีต้อนรับลูกค้าทุกท่านค่ะ !\nขอบคุณลูกค้าทุกคนที่เลือกใช้บริการร้านเราค่ะ สามารถแวะชมรีวิว หรือฝากรีวิวไว้เป็นกำลังใจให้กันได้เลย`;
 
     const firebaseConfig = {
       apiKey: "AIzaSyCpAGDSy1NRgmLV_g7qJrCpwOhU9MrfQyY",
@@ -459,7 +468,7 @@
       bannerImg: DEFAULT_BANNER,
       profileImg: DEFAULT_PROFILE,
       bioText: DEFAULT_BIO,
-      highlightHeading: "Review order 𓂃 ✦ Highlights",
+      highlightHeading: "𓂃 ✦ Highlights",
       reviewHeading: "รีวิวทั้งหมดจากลูกค้า♡",
       footerText: "Thank you for supporting Puffy Bunny ♡",
       musicUrl: DEFAULT_MUSIC,
@@ -526,7 +535,8 @@
       document.getElementById("profileUrlInput").value = siteData.profileImg || DEFAULT_PROFILE;
       document.getElementById("storeNameInput").value = siteData.shopName || "PuffyBunny";
       document.getElementById("storeBioInput").value = siteData.bioText || DEFAULT_BIO;
-      document.getElementById("highlightHeadingInput").value = siteData.highlightHeading || "Review order 𓂃 ✦ Highlights";
+      const cleanHlHeading = (siteData.highlightHeading || "𓂃 ✦ Highlights").replace(/^Review order\s*/i, "").trim() || "𓂃 ✦ Highlights";
+      document.getElementById("highlightHeadingInput").value = cleanHlHeading;
       document.getElementById("reviewHeadingInput").value = siteData.reviewHeading || "รีวิวทั้งหมดจากลูกค้า♡";
       document.getElementById("footerTextInput").value = siteData.footerText || "Thank you for supporting Puffy Bunny ♡";
       document.getElementById("musicUrlInput").value = siteData.musicUrl || DEFAULT_MUSIC;
@@ -645,12 +655,14 @@
       btn.disabled = true;
       btn.textContent = "กำลังบันทึกข้อมูล...";
 
+      const rawHlTitle = document.getElementById("highlightHeadingInput").value.trim().replace(/^Review order\s*/i, "").trim();
+
       const payload = {
         shopName: document.getElementById("storeNameInput").value.trim() || "PuffyBunny",
         bannerImg: document.getElementById("bannerUrlInput").value.trim() || siteData.bannerImg || DEFAULT_BANNER,
         profileImg: document.getElementById("profileUrlInput").value.trim() || siteData.profileImg || DEFAULT_PROFILE,
         bioText: document.getElementById("storeBioInput").value,
-        highlightHeading: document.getElementById("highlightHeadingInput").value.trim() || "Review order 𓂃 ✦ Highlights",
+        highlightHeading: rawHlTitle || "𓂃 ✦ Highlights",
         reviewHeading: document.getElementById("reviewHeadingInput").value.trim() || "รีวิวทั้งหมดจากลูกค้า♡",
         footerText: document.getElementById("footerTextInput").value.trim() || "Thank you for supporting Puffy Bunny ♡",
         musicUrl: document.getElementById("musicUrlInput").value.trim() || DEFAULT_MUSIC,
