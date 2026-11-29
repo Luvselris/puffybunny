@@ -2,9 +2,8 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin ♡ PuffyBunny</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
@@ -16,15 +15,15 @@
   <style>
     :root {
       --bg-pink: #ffeef4;
-      --bg-mint: #e8fbf3;
+      --bg-mint: #e9fbf3;
       --bg-cream: #fffbe6;
-      --card-bg: rgba(255, 253, 248, 0.96);
+      --card-bg: rgba(255, 253, 249, 0.96);
       --border-soft: #f5d8e2;
       --choco-heading: #4a2c20;
       --text-main: #583c32;
       --text-muted: #8f746a;
-      --btn-grad: linear-gradient(135deg, #f7a4c0 0%, #8cdbc3 100%);
-      --glow-shadow: 0 12px 30px rgba(217, 107, 148, 0.15);
+      --btn-grad: linear-gradient(135deg, #f8a5c2 0%, #90dec6 100%);
+      --glow-shadow: 0 10px 28px rgba(217, 107, 148, 0.14);
     }
 
     *, *::before, *::after {
@@ -36,109 +35,152 @@
 
     body {
       background:
-        radial-gradient(circle at 12% 10%, var(--bg-pink) 0%, transparent 48%),
-        radial-gradient(circle at 88% 18%, var(--bg-mint) 0%, transparent 48%),
-        radial-gradient(circle at 50% 95%, var(--bg-cream) 0%, #fffaf2 65%);
+        radial-gradient(circle at 15% 12%, var(--bg-pink) 0%, transparent 48%),
+        radial-gradient(circle at 85% 22%, var(--bg-mint) 0%, transparent 48%),
+        radial-gradient(circle at 50% 92%, var(--bg-cream) 0%, #fffaf2 68%);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 20px 14px 90px;
+      overflow-x: hidden;
+      position: relative;
+      padding: 22px 15px 80px;
       display: flex;
       justify-content: center;
     }
 
     .container {
       width: 100%;
-      max-width: 470px;
+      max-width: 450px;
+      position: relative;
+      z-index: 2;
     }
 
-    .card {
+    #loginView {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-card {
       background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 34px 22px;
+      box-shadow: var(--glow-shadow);
+      border: 1.5px solid var(--border-soft);
+      text-align: center;
+    }
+
+    .login-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--choco-heading);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      padding-left: 4px;
+      font-weight: 600;
+    }
+
+    .input-field, .textarea-field {
+      width: 100%;
+      padding: 11px 15px;
+      border: 1.5px solid #f2d5df;
+      border-radius: 18px;
+      font-size: 13.5px;
+      background: #ffffff;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .input-field:focus, .textarea-field:focus {
+      border-color: #f69ebe;
+    }
+
+    .btn-pink {
+      width: 100%;
+      background: var(--btn-grad);
+      color: var(--choco-heading);
+      border: none;
+      padding: 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(217, 107, 148, 0.22);
+      margin-top: 8px;
+    }
+
+    .error-text {
+      color: #c84b76;
+      font-size: 12.5px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    #dashboardView {
+      display: none;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 4px 6px;
+    }
+
+    .welcome-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--choco-heading);
+    }
+
+    .logout-btn {
+      background: #ffffff;
+      color: var(--choco-heading);
+      border: 1.5px solid #f2d5df;
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .panel-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
       border-radius: 26px;
-      padding: 20px 17px;
+      padding: 19px 17px;
       box-shadow: var(--glow-shadow);
       border: 1.5px solid var(--border-soft);
       margin-bottom: 16px;
     }
 
-    .card-title {
-      font-size: 16px;
+    .panel-title {
+      font-size: 15px;
       font-weight: 700;
       color: var(--choco-heading);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      margin-bottom: 13px;
     }
 
-    .field-label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .input-box, .textarea-box {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 16px;
-      border: 1.5px solid #f0d4de;
+    .upload-box {
+      border: 1.5px dashed #f0b9cc;
+      border-radius: 20px;
+      padding: 13px;
+      text-align: center;
       background: #ffffff;
-      color: var(--text-main);
-      font-size: 13.5px;
-      outline: none;
-      margin-bottom: 11px;
-    }
-
-    .input-box:focus, .textarea-box:focus {
-      border-color: #ec9db8;
-    }
-
-    .textarea-box {
-      min-height: 105px;
-      resize: vertical;
-      line-height: 1.65;
-    }
-
-    .btn-main {
-      width: 100%;
-      border: none;
-      border-radius: 22px;
-      padding: 12px 16px;
-      background: var(--btn-grad);
-      color: var(--choco-heading);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(217, 107, 148, 0.22);
-    }
-
-    .btn-main:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .btn-mini {
-      background: #fff8dc;
-      border: 1px solid #eedc9e;
-      color: var(--choco-heading);
-      padding: 5px 11px;
-      border-radius: 13px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-del {
-      background: #fff0f5;
-      border: 1px solid #f5cbd9;
-      color: var(--choco-heading);
-      padding: 5px 10px;
-      border-radius: 12px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
+      margin-bottom: 12px;
     }
 
     .preview-banner {
@@ -146,204 +188,251 @@
       height: 110px;
       border-radius: 16px;
       object-fit: cover;
-      display: block;
       margin-bottom: 8px;
-      border: 1.5px solid #f0d4de;
-      background: #fff8dc;
+      display: block;
+      border: 1.5px solid #f2d5df;
     }
 
-    .preview-avatar {
-      width: 78px;
-      height: 78px;
+    .preview-profile {
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       object-fit: cover;
-      display: block;
       margin: 0 auto 8px;
-      border: 2px solid #80d8be;
-      background: #ffffff;
+      display: block;
+      border: 2px solid #8adbc2;
     }
 
-    .hl-box {
+    .file-btn {
+      display: inline-block;
+      background: var(--btn-grad);
+      color: var(--choco-heading);
+      padding: 6px 15px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hl-admin-card {
       background: #ffffff;
-      border: 1.5px dashed #92dfc8;
+      border: 1.5px dashed #90dec6;
       border-radius: 20px;
       padding: 13px;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
-    .hl-top {
+    .hl-header-row {
       display: flex;
       align-items: center;
       gap: 10px;
       margin-bottom: 8px;
     }
 
-    .hl-cover-thumb {
+    .hl-cover-preview {
       width: 50px;
       height: 50px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid #f5d8e2;
+      border: 1.5px solid #f2d5df;
+      background: #fff9fb;
       flex-shrink: 0;
     }
 
-    .story-thumbs {
+    .stories-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-top: 8px;
     }
 
-    .story-thumb-item {
+    .story-slot {
       position: relative;
       aspect-ratio: 1;
       border-radius: 12px;
+      border: 1px dashed #f2d5df;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
-      border: 1px solid #f0d4de;
-      background: #fffaf2;
+      background: #fffbfc;
     }
 
-    .story-thumb-item img {
+    .story-slot img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .story-remove-btn {
+    .story-slot .del-story-btn {
       position: absolute;
-      top: 3px;
-      right: 3px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: none;
+      top: 2px;
+      right: 2px;
       background: rgba(74, 44, 32, 0.78);
       color: #ffffff;
+      border: none;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
       font-size: 10px;
       cursor: pointer;
     }
 
-    .contact-item-box {
-      background: #ffffff;
-      border: 1.5px solid #f5d8e2;
-      border-radius: 18px;
-      padding: 12px;
-      margin-bottom: 10px;
+    .reviews-admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
     }
 
-    .review-admin-card {
+    .review-item {
       background: #ffffff;
-      border: 1.5px solid #f5d8e2;
+      border: 1px solid #f2d5df;
       border-radius: 16px;
-      padding: 11px 13px;
-      margin-bottom: 9px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .hidden {
-      display: none !important;
+    .btn-delete {
+      background: #fff0f5;
+      border: 1px solid #f5cbd9;
+      color: var(--choco-heading);
+      padding: 5px 11px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
+
   <div class="container">
 
-    <!-- หน้าล็อกอิน -->
-    <div class="card" id="loginView">
-      <h1 style="text-align:center; font-size:21px; color:var(--choco-heading); margin-bottom:6px;">Admin Login ♡ PuffyBunny</h1>
-      <p style="text-align:center; font-size:12.5px; color:var(--text-muted); margin-bottom:16px;">เข้าสู่ระบบจัดการร้าน</p>
+    <div id="loginView">
+      <div class="login-card">
+        <h1 class="login-title">Admin Login ♡ PuffyBunny</h1>
 
-      <form onsubmit="loginAdmin(event)">
-        <label class="field-label">อีเมล</label>
-        <input type="email" id="adminEmail" class="input-box" placeholder="อีเมลผู้ดูแลระบบ" required>
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>อีเมล</label>
+            <input type="email" id="emailInput" class="input-field" placeholder="อีเมลผู้ดูแลระบบ" required>
+          </div>
 
-        <label class="field-label">รหัสผ่าน</label>
-        <input type="password" id="adminPass" class="input-box" placeholder="รหัสผ่าน" required>
+          <div class="form-group">
+            <label>รหัสผ่าน</label>
+            <input type="password" id="passwordInput" class="input-field" placeholder="รหัสผ่าน" required>
+          </div>
 
-        <button type="submit" class="btn-main">เข้าสู่ระบบ ♡</button>
-        <p id="loginErr" style="color:#c84b76; font-size:12.5px; text-align:center; margin-top:10px; display:none;">ข้อมูลเข้าสู่ระบบไม่ถูกต้องค่ะ</p>
-      </form>
+          <button type="submit" class="btn-pink">เข้าสู่ระบบ ♡</button>
+          <p id="loginError" class="error-text">อีเมลหรือรหัสผ่านไม่ถูกต้องค่ะ</p>
+        </form>
+      </div>
     </div>
 
-    <!-- หน้าแดชบอร์ด -->
-    <div id="dashView" class="hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding:0 4px;">
-        <div style="font-size:17px; font-weight:700; color:var(--choco-heading);">Dashboard ♡ PuffyBunny</div>
-        <button type="button" class="btn-mini" onclick="logoutAdmin()">ออกจากระบบ</button>
+    <div id="dashboardView">
+
+      <div class="top-bar">
+        <div class="welcome-text">welcome admin ♡</div>
+        <button type="button" class="logout-btn" onclick="handleLogout()">Log Out</button>
       </div>
 
-      <!-- 1. โปรไฟล์ แบนเนอร์ ชื่อร้าน ไบโอ & เพลง -->
-      <div class="card">
-        <div class="card-title"><span>1. ข้อมูลร้าน รูปภาพ ไบโอ & เพลง</span></div>
+      <!-- 1. ข้อมูลร้าน -->
+      <div class="panel-card">
+        <div class="panel-title">ข้อมูลร้าน รูปภาพ ไบโอ & ข้อความ</div>
 
-        <label class="field-label">แบนเนอร์</label>
-        <img id="admBannerPreview" class="preview-banner" src="https://files.catbox.moe/30n9tv.jpeg" alt="">
-        <input type="text" id="admBannerInput" class="input-box" placeholder="ลิงก์รูปแบนเนอร์" oninput="document.getElementById('admBannerPreview').src = this.value || DEFAULT_BANNER">
-        <label class="field-label">หรือเลือกรูปแบนเนอร์จากเครื่อง</label>
-        <input type="file" accept="image/*" class="input-box" onchange="pickSingleImage(event, 'banner')">
-
-        <label class="field-label">รูปโปรไฟล์</label>
-        <img id="admProfilePreview" class="preview-avatar" src="https://files.catbox.moe/xabpak.jpeg" alt="">
-        <input type="text" id="admProfileInput" class="input-box" placeholder="ลิงก์รูปโปรไฟล์" oninput="document.getElementById('admProfilePreview').src = this.value || DEFAULT_PROFILE">
-        <label class="field-label">หรือเลือกรูปโปรไฟล์จากเครื่อง</label>
-        <input type="file" accept="image/*" class="input-box" onchange="pickSingleImage(event, 'profile')">
-
-        <label class="field-label">ชื่อร้าน</label>
-        <input type="text" id="admShopName" class="input-box" placeholder="PuffyBunny">
-
-        <label class="field-label">ไบโอ</label>
-        <textarea id="admBio" class="textarea-box" placeholder="เขียนข้อความไบโอ..."></textarea>
-
-        <label class="field-label">หัวข้อไฮไลท์</label>
-        <input type="text" id="admHighlightHeading" class="input-box" placeholder="Review order 𓂃 ✦ Highlights">
-
-        <label class="field-label">หัวข้อรีวิว</label>
-        <input type="text" id="admReviewHeading" class="input-box" placeholder="รีวิวทั้งหมดจากลูกค้า♡">
-
-        <label class="field-label">ข้อความด้านล่างสุด</label>
-        <input type="text" id="admFooterText" class="input-box" placeholder="Thank you for supporting Puffy Bunny ♡">
-
-        <label class="field-label">ลิงก์เพลง (.mp3)</label>
-        <input type="text" id="admMusicUrl" class="input-box" style="margin-bottom:0;" placeholder="https://file.garden/asG8Gt-rqWIpi3II/LUNAR%20Is%20Here%20-%20LUNAR.mp3">
-      </div>
-
-      <!-- 2. ไฮไลท์ (เพิ่มรูปได้ไม่จำกัด) -->
-      <div class="card">
-        <div class="card-title"><span>2. ไฮไลท์ (เพิ่มรูปได้ไม่จำกัด)</span></div>
-        <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
-          เลือกทีละรูปหรือเลือกหลายรูปพร้อมกันได้เลย ไม่จำกัดจำนวนรูปค่ะ
-        </p>
-        <div id="admHighlightsBox"></div>
-      </div>
-
-      <!-- 3. ช่องทางติดต่อ -->
-      <div class="card">
-        <div class="card-title">
-          <span>3. หน้าช่องทางติดต่อ</span>
-          <button type="button" class="btn-mini" onclick="addContactRow()">+ เพิ่มช่องทาง</button>
+        <div class="form-group">
+          <label>รูปแบนเนอร์</label>
+          <div class="upload-box">
+            <img id="bannerPreview" class="preview-banner" src="https://files.catbox.moe/30n9tv.jpeg" alt="Banner Preview">
+            <label class="file-btn">
+              เลือกรูปแบนเนอร์จากเครื่อง
+              <input type="file" accept="image/*" style="display: none;" onchange="handleImageFile(this, 'bannerPreview', 'bannerImg')">
+            </label>
+          </div>
+          <input type="text" id="bannerUrlInput" class="input-field" placeholder="หรือวางลิงก์รูปแบนเนอร์" oninput="siteData.bannerImg = this.value; document.getElementById('bannerPreview').src = this.value || DEFAULT_BANNER;">
         </div>
-        <div id="admContactsBox"></div>
+
+        <div class="form-group">
+          <label>รูปโปรไฟล์</label>
+          <div class="upload-box">
+            <img id="profilePreview" class="preview-profile" src="https://files.catbox.moe/xabpak.jpeg" alt="Profile Preview">
+            <label class="file-btn">
+              เลือกรูปโปรไฟล์จากเครื่อง
+              <input type="file" accept="image/*" style="display: none;" onchange="handleImageFile(this, 'profilePreview', 'profileImg')">
+            </label>
+          </div>
+          <input type="text" id="profileUrlInput" class="input-field" placeholder="หรือวางลิงก์รูปโปรไฟล์" oninput="siteData.profileImg = this.value; document.getElementById('profilePreview').src = this.value || DEFAULT_PROFILE;">
+        </div>
+
+        <div class="form-group">
+          <label>ชื่อร้าน</label>
+          <input type="text" id="storeNameInput" class="input-field" placeholder="PuffyBunny">
+        </div>
+
+        <div class="form-group">
+          <label>ไบโอ</label>
+          <textarea id="storeBioInput" class="textarea-field" rows="4" placeholder="ข้อความแนะนำร้าน..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>หัวข้อไฮไลท์</label>
+          <input type="text" id="highlightHeadingInput" class="input-field" placeholder="Review order 𓂃 ✦ Highlights">
+        </div>
+
+        <div class="form-group">
+          <label>หัวข้อรีวิว</label>
+          <input type="text" id="reviewHeadingInput" class="input-field" placeholder="รีวิวทั้งหมดจากลูกค้า♡">
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label>ข้อความด้านล่างสุด</label>
+          <input type="text" id="footerTextInput" class="input-field" style="margin-bottom:0;" placeholder="Thank you for supporting Puffy Bunny ♡">
+        </div>
       </div>
 
-      <button type="button" class="btn-main" id="saveBtn" style="margin-bottom:18px; padding:14px;" onclick="saveAllData()">
-        บันทึกทั้งหมดขึ้นระบบ ♡
+      <!-- 2. ไฮไลท์ 3 รายการ (เพิ่มรูปไม่จำกัด) -->
+      <div class="panel-card">
+        <div class="panel-title">จัดการไฮไลท์ 3 รายการ (เพิ่มรูปได้ไม่จำกัด)</div>
+        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+          ตั้งชื่อ เปลี่ยนรูปปก และกดเพิ่มรูปสตอรี่ได้หลายรูปพร้อมกัน ไม่จำกัดจำนวนรูปค่ะ
+        </p>
+
+        <div id="highlightsAdminBox"></div>
+      </div>
+
+      <!-- 3. เพลงพื้นหลัง -->
+      <div class="panel-card">
+        <div class="panel-title">ลิงก์เพลงพื้นหลัง (.mp3)</div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <input type="url" id="musicUrlInput" class="input-field" placeholder="https://file.garden/asG8Gt-rqWIpi3II/LUNAR%20Is%20Here%20-%20LUNAR.mp3">
+        </div>
+      </div>
+
+      <button type="button" class="btn-pink" id="saveAllBtn" style="font-size: 15px; padding: 14px; margin-bottom: 18px;" onclick="saveAllToCloud()">
+        บันทึกขึ้นระบบ (หน้าเว็บเปลี่ยนทันที) ♡
       </button>
 
-      <!-- 4. รีวิวลูกค้า -->
-      <div class="card">
-        <div class="card-title"><span>4. รีวิวจากลูกค้า</span></div>
-        <div id="admReviewsBox"></div>
+      <!-- 4. จัดการลบรีวิว -->
+      <div class="panel-card">
+        <div class="panel-title">รีวิวจากลูกค้า (กดลบได้)</div>
+        <div class="reviews-admin-list" id="reviewsAdminContainer">
+          <p style="text-align: center; color: var(--text-muted); font-size: 12.5px;">กำลังโหลดรีวิว...</p>
+        </div>
       </div>
+
     </div>
 
   </div>
 
   <script>
-    const _U = "bWFwcHJhbmd0ZnRmc0BnbWFpbC5jb20=";
-    const _P = "MTExOTkwMjA1Nzk1OA==";
+    const _A = "bWFwcHJhbmd0ZnRmc0BnbWFpbC5jb20=";
+    const _B = "MTExOTkwMjA1Nzk1OA==";
     const CONFIG_DOC = ["puffybunny_site", "config"];
     const REVIEWS_COL = "puffybunny_reviews";
     const DEFAULT_MUSIC = "https://file.garden/asG8Gt-rqWIpi3II/LUNAR%20Is%20Here%20-%20LUNAR.mp3";
@@ -360,10 +449,12 @@
       appId: "1:270365672215:web:230d1491091e26ce83ed52"
     };
 
-    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
     const db = firebase.firestore();
 
-    let adminData = {
+    let siteData = {
       shopName: "PuffyBunny",
       bannerImg: DEFAULT_BANNER,
       profileImg: DEFAULT_PROFILE,
@@ -376,10 +467,6 @@
         { title: "♡ เครดิตส่งจริง", cover: DEFAULT_PROFILE, stories: [] },
         { title: "♡ รีวิวปังๆ", cover: DEFAULT_PROFILE, stories: [] },
         { title: "♡ ช่องทางติดต่อ", cover: DEFAULT_PROFILE, stories: [] }
-      ],
-      contacts: [
-        { title: "Line Official ♡", subText: "สอบถามและสั่งซื้อสินค้า", url: "https://line.me" },
-        { title: "Instagram / Social ♡", subText: "ติดตามอัปเดตและรีวิว", url: "https://instagram.com" }
       ]
     };
 
@@ -391,82 +478,118 @@
         .replace(/"/g, "&quot;");
     }
 
-    function loginAdmin(e) {
+    function handleLogin(e) {
       e.preventDefault();
-      const em = document.getElementById("adminEmail").value.trim().toLowerCase();
-      const pw = document.getElementById("adminPass").value.trim();
-      if (em === atob(_U) && pw === atob(_P)) {
-        document.getElementById("loginErr").style.display = "none";
-        openAdminDash();
+      const email = document.getElementById("emailInput").value.trim().toLowerCase();
+      const pass = document.getElementById("passwordInput").value.trim();
+      const err = document.getElementById("loginError");
+
+      if (email === atob(_A) && pass === atob(_B)) {
+        err.style.display = "none";
+        showDashboard();
       } else {
-        document.getElementById("loginErr").style.display = "block";
+        err.style.display = "block";
       }
     }
 
-    function logoutAdmin() {
-      document.getElementById("dashView").classList.add("hidden");
-      document.getElementById("loginView").classList.remove("hidden");
+    function handleLogout() {
+      document.getElementById("dashboardView").style.display = "none";
+      document.getElementById("loginView").style.display = "flex";
     }
 
-    async function openAdminDash() {
-      document.getElementById("loginView").classList.add("hidden");
-      document.getElementById("dashView").classList.remove("hidden");
+    async function showDashboard() {
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("dashboardView").style.display = "block";
 
       try {
         const doc = await db.collection(CONFIG_DOC[0]).doc(CONFIG_DOC[1]).get();
         if (doc.exists) {
           const d = doc.data();
-          adminData = {
-            ...adminData,
+          siteData = {
+            ...siteData,
             ...d,
             highlights: Array.isArray(d.highlights) && d.highlights.length
               ? d.highlights.map(h => ({ ...h, stories: Array.isArray(h.stories) ? [...h.stories] : [] }))
-              : adminData.highlights,
-            contacts: Array.isArray(d.contacts) ? d.contacts.map(c => ({ ...c })) : adminData.contacts
+              : siteData.highlights
           };
         }
       } catch (err) {}
 
-      fillFormFields();
-      renderAdminHighlights();
-      renderAdminContacts();
-      watchAdminReviews();
+      renderAdminPanels();
+      listenReviewsAdmin();
     }
 
-    function fillFormFields() {
-      document.getElementById("admBannerInput").value = adminData.bannerImg || DEFAULT_BANNER;
-      document.getElementById("admBannerPreview").src = adminData.bannerImg || DEFAULT_BANNER;
-      document.getElementById("admProfileInput").value = adminData.profileImg || DEFAULT_PROFILE;
-      document.getElementById("admProfilePreview").src = adminData.profileImg || DEFAULT_PROFILE;
-      document.getElementById("admShopName").value = adminData.shopName || "PuffyBunny";
-      document.getElementById("admBio").value = adminData.bioText || DEFAULT_BIO;
-      document.getElementById("admHighlightHeading").value = adminData.highlightHeading || "Review order 𓂃 ✦ Highlights";
-      document.getElementById("admReviewHeading").value = adminData.reviewHeading || "รีวิวทั้งหมดจากลูกค้า♡";
-      document.getElementById("admFooterText").value = adminData.footerText || "Thank you for supporting Puffy Bunny ♡";
-      document.getElementById("admMusicUrl").value = adminData.musicUrl || DEFAULT_MUSIC;
+    function renderAdminPanels() {
+      document.getElementById("bannerPreview").src = siteData.bannerImg || DEFAULT_BANNER;
+      document.getElementById("bannerUrlInput").value = siteData.bannerImg || DEFAULT_BANNER;
+      document.getElementById("profilePreview").src = siteData.profileImg || DEFAULT_PROFILE;
+      document.getElementById("profileUrlInput").value = siteData.profileImg || DEFAULT_PROFILE;
+      document.getElementById("storeNameInput").value = siteData.shopName || "PuffyBunny";
+      document.getElementById("storeBioInput").value = siteData.bioText || DEFAULT_BIO;
+      document.getElementById("highlightHeadingInput").value = siteData.highlightHeading || "Review order 𓂃 ✦ Highlights";
+      document.getElementById("reviewHeadingInput").value = siteData.reviewHeading || "รีวิวทั้งหมดจากลูกค้า♡";
+      document.getElementById("footerTextInput").value = siteData.footerText || "Thank you for supporting Puffy Bunny ♡";
+      document.getElementById("musicUrlInput").value = siteData.musicUrl || DEFAULT_MUSIC;
+
+      const hlBox = document.getElementById("highlightsAdminBox");
+      hlBox.innerHTML = siteData.highlights.map((hl, hIdx) => {
+        const stories = Array.isArray(hl.stories) ? hl.stories : [];
+        const storiesHTML = stories.map((stImg, sIdx) => `
+          <div class="story-slot">
+            <img src="${escAttr(stImg)}" alt="">
+            <button type="button" class="del-story-btn" onclick="removeStoryImage(${hIdx}, ${sIdx})">✕</button>
+          </div>
+        `).join("");
+
+        return `
+          <div class="hl-admin-card">
+            <div style="font-weight: 700; color: var(--choco-heading); margin-bottom: 8px;">ไฮไลท์ที่ ${hIdx + 1}</div>
+            <div class="hl-header-row">
+              <img src="${escAttr(hl.cover || DEFAULT_PROFILE)}" class="hl-cover-preview" id="hlCoverPreview_${hIdx}" alt="">
+              <div style="flex: 1;">
+                <input type="text" id="hlTitle_${hIdx}" class="input-field" value="${escAttr(hl.title || '')}" placeholder="ชื่อไฮไลท์" style="margin-bottom: 6px;" oninput="siteData.highlights[${hIdx}].title = this.value">
+                <label class="file-btn" style="font-size: 11px; padding: 4px 12px;">
+                  เปลี่ยนรูปปก
+                  <input type="file" accept="image/*" style="display: none;" onchange="changeHlCover(this, ${hIdx})">
+                </label>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 8px;">
+              <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">
+                รูปในสตอรี่ (${stories.length} รูป — ไม่จำกัด)
+              </span>
+              <label class="file-btn" style="font-size: 11px; padding: 4px 12px;">
+                + เพิ่มรูป (เลือกได้หลายรูป)
+                <input type="file" accept="image/*" multiple style="display: none;" onchange="addStoryImages(this, ${hIdx})">
+              </label>
+            </div>
+
+            <div class="stories-grid">
+              ${storiesHTML || `<div style="grid-column:1/-1; font-size:11.5px; color:var(--text-muted); padding:6px 0;">ยังไม่มีรูปในสตอรี่นี้</div>`}
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    function compressFileToDataUrl(file, maxEdge, quality) {
+    function compressImage(file, maxWidth, quality) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = ev => {
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement("canvas");
-            let w = img.naturalWidth || 500;
-            let h = img.naturalHeight || 500;
-            if (Math.max(w, h) > maxEdge) {
-              if (w >= h) {
-                h = Math.round((h * maxEdge) / w);
-                w = maxEdge;
-              } else {
-                w = Math.round((w * maxEdge) / h);
-                h = maxEdge;
-              }
+            let width = img.naturalWidth || 500;
+            let height = img.naturalHeight || 500;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
             }
-            canvas.width = w;
-            canvas.height = h;
-            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.onerror = reject;
@@ -477,196 +600,110 @@
       });
     }
 
-    async function pickSingleImage(e, target) {
-      const file = e.target.files && e.target.files[0];
+    async function handleImageFile(input, previewId, key) {
+      const file = input.files && input.files[0];
       if (!file) return;
-      const dataUrl = await compressFileToDataUrl(file, target === "banner" ? 800 : 600, 0.78);
-      if (target === "banner") {
-        adminData.bannerImg = dataUrl;
-        document.getElementById("admBannerInput").value = dataUrl;
-        document.getElementById("admBannerPreview").src = dataUrl;
-      } else {
-        adminData.profileImg = dataUrl;
-        document.getElementById("admProfileInput").value = dataUrl;
-        document.getElementById("admProfilePreview").src = dataUrl;
-      }
-      e.target.value = "";
+      const base64 = await compressImage(file, key === "bannerImg" ? 800 : 600, 0.78);
+      siteData[key] = base64;
+      const imgElem = document.getElementById(previewId);
+      imgElem.src = base64;
+      if (key === "bannerImg") document.getElementById("bannerUrlInput").value = base64;
+      if (key === "profileImg") document.getElementById("profileUrlInput").value = base64;
+      input.value = "";
     }
 
-    function renderAdminHighlights() {
-      const box = document.getElementById("admHighlightsBox");
-      box.innerHTML = adminData.highlights.map((hl, hIdx) => {
-        const stories = Array.isArray(hl.stories) ? hl.stories : [];
-        const thumbsHtml = stories.map((imgSrc, sIdx) => `
-          <div class="story-thumb-item">
-            <img src="${escAttr(imgSrc)}" alt="">
-            <button type="button" class="story-remove-btn" onclick="deleteStoryPic(${hIdx}, ${sIdx})">✕</button>
-          </div>
-        `).join("");
-
-        return `
-          <div class="hl-box">
-            <div class="hl-top">
-              <img src="${escAttr(hl.cover || adminData.profileImg || DEFAULT_PROFILE)}" class="hl-cover-thumb" id="hlThumb_${hIdx}" alt="">
-              <div style="flex:1;">
-                <input type="text" class="input-box" style="margin-bottom:6px;" placeholder="ชื่อหัวข้อไฮไลท์" value="${escAttr(hl.title)}" oninput="adminData.highlights[${hIdx}].title = this.value">
-                <label class="btn-mini" style="display:inline-block;">
-                  เปลี่ยนรูปปก
-                  <input type="file" accept="image/*" style="display:none;" onchange="pickHlCover(event, ${hIdx})">
-                </label>
-              </div>
-            </div>
-
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-              <span style="font-size:12px; font-weight:700; color:var(--choco-heading);">รูปในหัวข้อนี้ (${stories.length} รูป — ไม่จำกัด)</span>
-              <label class="btn-mini" style="cursor:pointer;">
-                + เพิ่มรูป (เลือกได้หลายรูป)
-                <input type="file" accept="image/*" multiple style="display:none;" onchange="addUnlimitedStories(event, ${hIdx})">
-              </label>
-            </div>
-
-            <input type="url" class="input-box" style="margin-bottom:6px;" placeholder="หรือวางลิงก์รูปแล้วกดปุ่มเพิ่มลิงก์ด้านล่าง" id="storyUrlInput_${hIdx}">
-            <button type="button" class="btn-mini" style="margin-bottom:6px;" onclick="addStoryByUrl(${hIdx})">+ เพิ่มจากลิงก์รูป</button>
-
-            <div class="story-thumbs">
-              ${thumbsHtml || `<div style="grid-column:1/-1; font-size:11.5px; color:var(--text-muted); padding:6px 0;">ยังไม่มีรูปภาพในหัวข้อนี้</div>`}
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function pickHlCover(e, hIdx) {
-      const file = e.target.files && e.target.files[0];
+    async function changeHlCover(input, hlIdx) {
+      const file = input.files && input.files[0];
       if (!file) return;
-      const dataUrl = await compressFileToDataUrl(file, 450, 0.78);
-      adminData.highlights[hIdx].cover = dataUrl;
-      document.getElementById(`hlThumb_${hIdx}`).src = dataUrl;
-      e.target.value = "";
+      const base64 = await compressImage(file, 450, 0.78);
+      siteData.highlights[hlIdx].cover = base64;
+      document.getElementById(`hlCoverPreview_${hlIdx}`).src = base64;
+      input.value = "";
     }
 
-    async function addUnlimitedStories(e, hIdx) {
-      const files = Array.from(e.target.files || []);
+    async function addStoryImages(input, hlIdx) {
+      const files = Array.from(input.files || []);
       if (!files.length) return;
-      if (!Array.isArray(adminData.highlights[hIdx].stories)) {
-        adminData.highlights[hIdx].stories = [];
+      if (!Array.isArray(siteData.highlights[hlIdx].stories)) {
+        siteData.highlights[hlIdx].stories = [];
       }
-      for (const file of files) {
-        const compressed = await compressFileToDataUrl(file, 760, 0.75);
-        adminData.highlights[hIdx].stories.push(compressed);
+      for (const f of files) {
+        const base64 = await compressImage(f, 760, 0.75);
+        siteData.highlights[hlIdx].stories.push(base64);
       }
-      e.target.value = "";
-      renderAdminHighlights();
+      input.value = "";
+      renderAdminPanels();
     }
 
-    function addStoryByUrl(hIdx) {
-      const inp = document.getElementById(`storyUrlInput_${hIdx}`);
-      const url = (inp && inp.value || "").trim();
-      if (!url) return;
-      if (!Array.isArray(adminData.highlights[hIdx].stories)) {
-        adminData.highlights[hIdx].stories = [];
-      }
-      adminData.highlights[hIdx].stories.push(url);
-      inp.value = "";
-      renderAdminHighlights();
+    function removeStoryImage(hlIdx, storyIdx) {
+      siteData.highlights[hlIdx].stories.splice(storyIdx, 1);
+      renderAdminPanels();
     }
 
-    function deleteStoryPic(hIdx, sIdx) {
-      adminData.highlights[hIdx].stories.splice(sIdx, 1);
-      renderAdminHighlights();
-    }
-
-    function renderAdminContacts() {
-      const box = document.getElementById("admContactsBox");
-      if (!adminData.contacts.length) {
-        box.innerHTML = `<div style="text-align:center; font-size:12px; color:var(--text-muted); padding:8px;">ยังไม่มีช่องทางติดต่อ กด "+ เพิ่มช่องทาง" ได้ค่ะ</div>`;
-        return;
-      }
-      box.innerHTML = adminData.contacts.map((c, idx) => `
-        <div class="contact-item-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <span style="font-size:12px; font-weight:700; color:var(--choco-heading);">ช่องทางที่ ${idx + 1}</span>
-            <button type="button" class="btn-del" onclick="removeContactRow(${idx})">ลบ</button>
-          </div>
-          <input type="text" class="input-box" style="margin-bottom:6px;" placeholder="ชื่อช่องทาง" value="${escAttr(c.title)}" oninput="adminData.contacts[${idx}].title = this.value">
-          <input type="text" class="input-box" style="margin-bottom:6px;" placeholder="ข้อความอธิบายสั้นๆ" value="${escAttr(c.subText)}" oninput="adminData.contacts[${idx}].subText = this.value">
-          <input type="url" class="input-box" style="margin-bottom:0;" placeholder="ลิงก์ https://..." value="${escAttr(c.url)}" oninput="adminData.contacts[${idx}].url = this.value">
-        </div>
-      `).join("");
-    }
-
-    function addContactRow() {
-      adminData.contacts.push({ title: "", subText: "", url: "" });
-      renderAdminContacts();
-    }
-
-    function removeContactRow(idx) {
-      adminData.contacts.splice(idx, 1);
-      renderAdminContacts();
-    }
-
-    async function saveAllData() {
-      const btn = document.getElementById("saveBtn");
+    async function saveAllToCloud() {
+      const btn = document.getElementById("saveAllBtn");
       btn.disabled = true;
-      btn.textContent = "กำลังบันทึก...";
+      btn.textContent = "กำลังบันทึกข้อมูล...";
 
       const payload = {
-        shopName: document.getElementById("admShopName").value.trim() || "PuffyBunny",
-        bannerImg: document.getElementById("admBannerInput").value.trim() || DEFAULT_BANNER,
-        profileImg: document.getElementById("admProfileInput").value.trim() || DEFAULT_PROFILE,
-        bioText: document.getElementById("admBio").value,
-        highlightHeading: document.getElementById("admHighlightHeading").value.trim() || "Review order 𓂃 ✦ Highlights",
-        reviewHeading: document.getElementById("admReviewHeading").value.trim() || "รีวิวทั้งหมดจากลูกค้า♡",
-        footerText: document.getElementById("admFooterText").value.trim() || "Thank you for supporting Puffy Bunny ♡",
-        musicUrl: document.getElementById("admMusicUrl").value.trim() || DEFAULT_MUSIC,
-        highlights: adminData.highlights.map((hl, i) => ({
-          title: (hl.title || "").trim() || ("หัวข้อที่ " + (i + 1)),
-          cover: hl.cover || document.getElementById("admProfileInput").value.trim() || DEFAULT_PROFILE,
+        shopName: document.getElementById("storeNameInput").value.trim() || "PuffyBunny",
+        bannerImg: document.getElementById("bannerUrlInput").value.trim() || siteData.bannerImg || DEFAULT_BANNER,
+        profileImg: document.getElementById("profileUrlInput").value.trim() || siteData.profileImg || DEFAULT_PROFILE,
+        bioText: document.getElementById("storeBioInput").value,
+        highlightHeading: document.getElementById("highlightHeadingInput").value.trim() || "Review order 𓂃 ✦ Highlights",
+        reviewHeading: document.getElementById("reviewHeadingInput").value.trim() || "รีวิวทั้งหมดจากลูกค้า♡",
+        footerText: document.getElementById("footerTextInput").value.trim() || "Thank you for supporting Puffy Bunny ♡",
+        musicUrl: document.getElementById("musicUrlInput").value.trim() || DEFAULT_MUSIC,
+        highlights: siteData.highlights.map((hl, idx) => ({
+          title: (document.getElementById(`hlTitle_${idx}`) ? document.getElementById(`hlTitle_${idx}`).value.trim() : hl.title) || ("Highlight " + (idx + 1)),
+          cover: hl.cover || DEFAULT_PROFILE,
           stories: Array.isArray(hl.stories) ? hl.stories : []
         })),
-        contacts: adminData.contacts.filter(c => (c.title && c.title.trim()) || (c.url && c.url.trim())),
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
       };
 
       try {
         await db.collection(CONFIG_DOC[0]).doc(CONFIG_DOC[1]).set(payload, { merge: true });
-        adminData = { ...adminData, ...payload };
-        alert("บันทึกเรียบร้อยแล้วค่ะ ♡");
+        siteData = { ...siteData, ...payload };
+        alert("บันทึกข้อมูลและไฮไลท์ทั้งหมดเรียบร้อยแล้วค่ะ ♡");
       } catch (err) {
-        alert("บันทึกไม่สำเร็จ กรุณาลองใหม่อีกครั้งนะคะ (หากรูปเยอะมาก ลองลดจำนวนรูปต่อครั้งหรือใช้ลิงก์รูปช่วยได้ค่ะ)");
+        alert("เกิดข้อผิดพลาดในการบันทึก กรุณาลองใหม่อีกครั้งนะคะ");
       } finally {
         btn.disabled = false;
-        btn.textContent = "บันทึกทั้งหมดขึ้นระบบ ♡";
+        btn.textContent = "บันทึกขึ้นระบบ (หน้าเว็บเปลี่ยนทันที) ♡";
       }
     }
 
-    function watchAdminReviews() {
+    function listenReviewsAdmin() {
       db.collection(REVIEWS_COL)
         .orderBy("createdAt", "desc")
-        .onSnapshot(snap => {
-          const box = document.getElementById("admReviewsBox");
-          if (snap.empty) {
-            box.innerHTML = `<div style="text-align:center; font-size:12.5px; color:var(--text-muted); padding:10px;">ยังไม่มีรีวิว</div>`;
+        .onSnapshot(snapshot => {
+          const container = document.getElementById("reviewsAdminContainer");
+          if (snapshot.empty) {
+            container.innerHTML = '<p style="text-align: center; color: var(--text-muted); font-size: 12.5px;">ไม่มีรีวิวในระบบ</p>';
             return;
           }
-          box.innerHTML = snap.docs.map(doc => {
-            const d = doc.data();
+
+          container.innerHTML = snapshot.docs.map(doc => {
+            const r = doc.data();
             return `
-              <div class="review-admin-card">
-                <div style="flex:1; min-width:0;">
-                  <div style="font-weight:700; font-size:13px; color:var(--choco-heading);">${escAttr(d.name || "ลูกค้า")} (${"⭐️".repeat(Number(d.stars) || 5)})</div>
-                  <div style="font-size:12px; color:var(--text-main); margin-top:2px;">${escAttr(d.feedback || "")}</div>
+              <div class="review-item">
+                <div style="flex: 1; padding-right: 8px;">
+                  <div style="font-weight: 700; font-size: 13.5px; color: var(--choco-heading);">${escAttr(r.name || "ลูกค้า")}</div>
+                  <div style="font-size: 12px; margin: 2px 0;">${"⭐️".repeat(Number(r.stars) || 5)}</div>
+                  <div style="font-size: 12.5px; color: var(--text-main);">${escAttr(r.feedback || "")}</div>
                 </div>
-                <button type="button" class="btn-del" onclick="deleteAdminReview('${doc.id}')">ลบ</button>
+                <button type="button" class="btn-delete" onclick="deleteReview('${doc.id}')">ลบ</button>
               </div>
             `;
           }).join("");
         });
     }
 
-    async function deleteAdminReview(id) {
-      if (!confirm("ต้องการลบรีวิวนี้ใช่ไหมคะ?")) return;
-      await db.collection(REVIEWS_COL).doc(id).delete();
+    async function deleteReview(docId) {
+      if (confirm("ต้องการลบรีวิวนี้ใช่หรือไม่คะ?")) {
+        await db.collection(REVIEWS_COL).doc(docId).delete();
+      }
     }
   </script>
 </body>
