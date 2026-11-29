@@ -18,35 +18,43 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
   <style>
+    @font-face {
+      font-family: 'TCHA Gimmick';
+      src: url('./TCHA-GimmickDemo.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
-      --bg-pink: #ffeef4;
-      --bg-mint: #e9fbf3;
-      --bg-cream: #fffbe6;
-      --card-bg: rgba(255, 253, 249, 0.95);
-      --pink-accent: #f69ebe;
-      --mint-accent: #8adbc2;
-      --cream-accent: #fff0b8;
-      --border-soft: #f5d8e2;
+      --bg-pink-deep: #ffc9dc;
+      --bg-pink-mid: #ffb6d0;
+      --bg-mint-soft: #d9f7ec;
+      --bg-cream-soft: #fff4c2;
+      --card-bg: rgba(255, 251, 253, 0.95);
+      --pink-accent: #f286ac;
+      --mint-accent: #76d4b8;
+      --border-soft: #f3c6d6;
       --choco-heading: #4a2c20;
       --text-main: #583c32;
-      --text-muted: #8f746a;
-      --btn-grad: linear-gradient(135deg, #f8a5c2 0%, #90dec6 100%);
-      --glow-shadow: 0 10px 28px rgba(217, 107, 148, 0.14);
+      --text-muted: #8c6d62;
+      --btn-grad: linear-gradient(135deg, #f595b6 0%, #83d8be 100%);
+      --glow-shadow: 0 12px 30px rgba(214, 102, 145, 0.2);
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Quicksand', 'Mitr', sans-serif;
+      font-family: 'TCHA Gimmick', 'Quicksand', 'Mitr', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
       background:
-        radial-gradient(circle at 15% 12%, var(--bg-pink) 0%, transparent 48%),
-        radial-gradient(circle at 85% 22%, var(--bg-mint) 0%, transparent 48%),
-        radial-gradient(circle at 50% 92%, var(--bg-cream) 0%, #fffaf2 68%);
+        radial-gradient(circle at 15% 12%, var(--bg-pink-deep) 0%, transparent 52%),
+        radial-gradient(circle at 85% 22%, var(--bg-mint-soft) 0%, transparent 50%),
+        radial-gradient(circle at 50% 92%, var(--bg-cream-soft) 0%, var(--bg-pink-mid) 72%);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
@@ -83,11 +91,11 @@
         opacity: 0;
       }
       20% {
-        opacity: 0.78;
+        opacity: 0.8;
       }
       50% {
         transform: translate3d(14px, -48vh, 0) scale(1.04) rotate(12deg);
-        opacity: 0.85;
+        opacity: 0.86;
       }
       85% {
         opacity: 0.65;
@@ -126,8 +134,8 @@
       display: block;
       margin-bottom: -46px;
       border: 2px solid #ffffff;
-      box-shadow: 0 4px 14px rgba(217, 107, 148, 0.16);
-      background: var(--cream-accent);
+      box-shadow: 0 4px 14px rgba(214, 102, 145, 0.2);
+      background: #fff3c4;
     }
 
     .profile-img {
@@ -136,27 +144,27 @@
       border-radius: 50%;
       object-fit: cover;
       border: 4px solid #ffffff;
-      box-shadow: 0 0 0 2px var(--mint-accent), 0 6px 18px rgba(217, 107, 148, 0.22);
+      box-shadow: 0 0 0 2px var(--mint-accent), 0 6px 18px rgba(214, 102, 145, 0.24);
       position: relative;
       z-index: 2;
       background: #ffffff;
     }
 
     .store-name {
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--choco-heading);
       margin-top: 10px;
     }
 
     .store-bio {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--text-main);
       margin-top: 10px;
-      line-height: 1.7;
+      line-height: 1.35;
       white-space: pre-line;
-      background: linear-gradient(145deg, #fff5f8 0%, #f1fcf7 55%, #fffbe8 100%);
-      border: 1.5px dashed #f0b9cc;
+      background: linear-gradient(145deg, #ffeef4 0%, #ebfbf4 55%, #fff8d6 100%);
+      border: 1.5px dashed #eaa6bf;
       border-radius: 20px;
       padding: 12px 14px;
     }
@@ -173,14 +181,14 @@
     }
 
     .section-title {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--choco-heading);
       margin-bottom: 16px;
       text-align: center;
     }
 
-    /* ไฮไลท์ 3 รายการเรียงแนวนอนตามภาพ */
+    /* ไฮไลท์ 3 รายการเรียงแนวนอน */
     .highlights-container {
       display: flex;
       justify-content: center;
@@ -202,12 +210,12 @@
       height: 74px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, #ffb8cf 0%, #fff0b3 50%, #8de0c6 100%);
+      background: linear-gradient(135deg, #ffa8c6 0%, #ffeb99 50%, #7ad8bc 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       transition: transform 0.2s ease;
-      box-shadow: 0 4px 12px rgba(128, 216, 190, 0.2);
+      box-shadow: 0 4px 12px rgba(118, 212, 184, 0.24);
     }
 
     .highlight-item:hover .highlight-ring {
@@ -224,12 +232,12 @@
     }
 
     .highlight-label {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--choco-heading);
       margin-top: 7px;
       text-align: center;
-      line-height: 1.3;
+      line-height: 1.25;
       word-break: break-word;
     }
 
@@ -248,8 +256,8 @@
       background: #ffffff;
       border-radius: 18px;
       padding: 13px 15px;
-      border: 1.5px solid #f5d8e2;
-      box-shadow: 0 4px 12px rgba(217, 107, 148, 0.08);
+      border: 1.5px solid #f2c8d8;
+      box-shadow: 0 4px 12px rgba(214, 102, 145, 0.1);
     }
 
     .review-header {
@@ -259,7 +267,7 @@
     }
 
     .review-name {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--choco-heading);
     }
@@ -270,15 +278,15 @@
     }
 
     .review-desc {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--text-main);
       margin-top: 5px;
-      line-height: 1.55;
+      line-height: 1.4;
       white-space: pre-line;
     }
 
     .review-time {
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--text-muted);
       margin-top: 4px;
       text-align: right;
@@ -291,7 +299,7 @@
     .input-field, .textarea-field {
       width: 100%;
       padding: 11px 15px;
-      border: 1.5px solid #f2d5df;
+      border: 1.5px solid #efc5d5;
       border-radius: 18px;
       font-size: 13.5px;
       background: #ffffff;
@@ -302,7 +310,7 @@
 
     .input-field:focus, .textarea-field:focus {
       border-color: var(--pink-accent);
-      box-shadow: 0 0 0 3px rgba(247, 164, 192, 0.22);
+      box-shadow: 0 0 0 3px rgba(242, 134, 172, 0.24);
     }
 
     .star-select-box {
@@ -333,10 +341,10 @@
       border: none;
       padding: 12px;
       border-radius: 20px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(217, 107, 148, 0.22);
+      box-shadow: 0 6px 16px rgba(214, 102, 145, 0.24);
       transition: all 0.2s;
     }
 
@@ -346,11 +354,11 @@
 
     .footer-note {
       text-align: center;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--choco-heading);
       margin-top: 18px;
-      opacity: 0.88;
+      opacity: 0.9;
     }
 
     /* Story Viewer Modal */
@@ -432,13 +440,13 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1.5px solid #ffffff;
       object-fit: cover;
+      border: 1.5px solid #ffffff;
       flex-shrink: 0;
     }
 
     .story-header-name {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
       white-space: nowrap;
@@ -505,14 +513,13 @@
 
       <h1 class="store-name" id="mainStoreName">PuffyBunny</h1>
       <div class="store-bio" id="mainStoreBio">꒰ 𝐖𝐞𝐥𝐜𝐨𝐦𝐞 𝐝𝐞𝐚𝐫 ꒱
-
 ยินดีต้อนรับลูกค้าทุกท่านค่ะ !
 ขอบคุณลูกค้าทุกคนที่เลือกใช้บริการร้านเราค่ะ สามารถแวะชมรีวิว หรือฝากรีวิวไว้เป็นกำลังใจให้กันได้เลย</div>
     </div>
 
     <!-- 2. การ์ดกลาง: ไฮไลท์ 3 รายการ -->
     <div class="section-card">
-      <div class="section-title" id="highlightSectionTitle">Review order 𓂃 ✦ Highlights</div>
+      <div class="section-title" id="highlightSectionTitle">𓂃 ✦ Highlights</div>
       <div class="highlights-container" id="highlightsList"></div>
     </div>
 
@@ -576,14 +583,14 @@
     const DEFAULT_MUSIC = "https://file.garden/asG8Gt-rqWIpi3II/LUNAR%20Is%20Here%20-%20LUNAR.mp3";
     const DEFAULT_BANNER = "https://files.catbox.moe/30n9tv.jpeg";
     const DEFAULT_PROFILE = "https://files.catbox.moe/xabpak.jpeg";
-    const DEFAULT_BIO = `꒰ 𝐖𝐞𝐥𝐜𝐨𝐦𝐞 𝐝𝐞𝐚𝐫 ꒱\n\nยินดีต้อนรับลูกค้าทุกท่านค่ะ !\nขอบคุณลูกค้าทุกคนที่เลือกใช้บริการร้านเราค่ะ สามารถแวะชมรีวิว หรือฝากรีวิวไว้เป็นกำลังใจให้กันได้เลย`;
+    const DEFAULT_BIO = `꒰ 𝐖𝐞𝐥𝐜𝐨𝐦𝐞 𝐝𝐞𝐚𝐫 ꒱\nยินดีต้อนรับลูกค้าทุกท่านค่ะ !\nขอบคุณลูกค้าทุกคนที่เลือกใช้บริการร้านเราค่ะ สามารถแวะชมรีวิว หรือฝากรีวิวไว้เป็นกำลังใจให้กันได้เลย`;
 
     const DEFAULT_DATA = {
       shopName: "PuffyBunny",
       bannerImg: DEFAULT_BANNER,
       profileImg: DEFAULT_PROFILE,
       bioText: DEFAULT_BIO,
-      highlightHeading: "Review order 𓂃 ✦ Highlights",
+      highlightHeading: "𓂃 ✦ Highlights",
       reviewHeading: "รีวิวทั้งหมดจากลูกค้า♡",
       footerText: "Thank you for supporting Puffy Bunny ♡",
       musicUrl: DEFAULT_MUSIC,
@@ -728,7 +735,8 @@
       document.getElementById("mainProfile").src = data.profileImg || DEFAULT_PROFILE;
       document.getElementById("mainStoreName").textContent = sName;
       document.getElementById("mainStoreBio").textContent = data.bioText || DEFAULT_BIO;
-      document.getElementById("highlightSectionTitle").textContent = data.highlightHeading || DEFAULT_DATA.highlightHeading;
+      const cleanHlHeading = (data.highlightHeading || DEFAULT_DATA.highlightHeading).replace(/^Review order\s*/i, "").trim() || DEFAULT_DATA.highlightHeading;
+      document.getElementById("highlightSectionTitle").textContent = cleanHlHeading;
       document.getElementById("reviewSectionTitle").textContent = data.reviewHeading || DEFAULT_DATA.reviewHeading;
       document.getElementById("footerNoteText").textContent = data.footerText || DEFAULT_DATA.footerText;
 
@@ -847,9 +855,9 @@
     // ลูกเล่นลอยไปมา: ดาว หรือ วงกลมฟุ้งๆ โทนขาว-เหลืองอ่อน-ชมพู ลอยช้าๆ เบาๆ ทั่วหน้าจอ
     const ambientLayer = document.getElementById("ambientLayer");
     const softPalette = [
-      { bg: "rgba(255, 255, 255, 0.92)", glow: "0 0 14px rgba(255, 249, 214, 0.95)", stroke: "#fff6d6", fill: "#fffdf5" },
-      { bg: "rgba(255, 245, 194, 0.88)", glow: "0 0 16px rgba(255, 238, 166, 0.9)", stroke: "#f7e08a", fill: "#fff7c9" },
-      { bg: "rgba(255, 206, 224, 0.85)", glow: "0 0 16px rgba(255, 182, 210, 0.85)", stroke: "#f4a9c4", fill: "#ffd6e6" }
+      { bg: "rgba(255, 255, 255, 0.94)", glow: "0 0 14px rgba(255, 249, 214, 0.95)", stroke: "#fff6d6", fill: "#fffdf5" },
+      { bg: "rgba(255, 243, 184, 0.9)", glow: "0 0 16px rgba(255, 232, 145, 0.92)", stroke: "#f4d978", fill: "#fff5bd" },
+      { bg: "rgba(255, 198, 220, 0.88)", glow: "0 0 16px rgba(248, 168, 200, 0.88)", stroke: "#f099bc", fill: "#ffcce0" }
     ];
 
     function spawnAmbientItem() {
