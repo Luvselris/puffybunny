@@ -427,7 +427,21 @@
         บันทึกขึ้นระบบ (หน้าเว็บเปลี่ยนทันที) ♡
       </button>
 
-      <!-- 4. จัดการลบรีวิว -->
+      <!-- 4. เปลี่ยนอีเมลและรหัสผ่านแอดมิน -->
+      <div class="panel-card">
+        <div class="panel-title">เปลี่ยนอีเมลและรหัสผ่านแอดมิน</div>
+        <div class="form-group">
+          <label>อีเมลใหม่</label>
+          <input type="email" id="newAdminEmail" class="input-field" placeholder="กรอกอีเมลใหม่">
+        </div>
+        <div class="form-group" style="margin-bottom:8px;">
+          <label>รหัสผ่านใหม่</label>
+          <input type="password" id="newAdminPass" class="input-field" placeholder="กรอกรหัสผ่านใหม่">
+        </div>
+        <button type="button" class="btn-pink" onclick="updateAdminAuth()">บันทึกอีเมลและรหัสผ่านใหม่ ♡</button>
+      </div>
+
+      <!-- 5. จัดการลบรีวิว -->
       <div class="panel-card">
         <div class="panel-title">รีวิวจากลูกค้า (กดลบได้)</div>
         <div class="reviews-admin-list" id="reviewsAdminContainer">
@@ -440,8 +454,9 @@
   </div>
 
   <script>
-    const _A = "bWFwcHJhbmd0ZnQuLnNAZ21haWwuY29t";
-    const _B = "MTExOTkwMjA1Nzk1OA==";
+    const DEFAULT_EMAIL = "srezinalm@gmail.com";
+    const DEFAULT_PASS = "123456";
+    const LOCAL_AUTH_KEY = "puffybunny_admin_creds_v1";
     const CONFIG_DOC = ["puffybunny_site", "config"];
     const REVIEWS_COL = "puffybunny_reviews";
     const DEFAULT_MUSIC = "https://file.garden/asG8Gt-rqWIpi3II/LUNAR%20Is%20Here%20-%20LUNAR.mp3";
@@ -462,6 +477,17 @@
       firebase.initializeApp(firebaseConfig);
     }
     const db = firebase.firestore();
+
+    let adminEmail = DEFAULT_EMAIL;
+    let adminPass = DEFAULT_PASS;
+
+    try {
+      const savedCreds = JSON.parse(localStorage.getItem(LOCAL_AUTH_KEY) || "null");
+      if (savedCreds && savedCreds.email && savedCreds.pass) {
+        adminEmail = String(savedCreds.email).trim().toLowerCase();
+        adminPass = String(savedCreds.pass).trim();
+      }
+    } catch (e) {}
 
     let siteData = {
       shopName: "PuffyBunny",
@@ -487,13 +513,37 @@
         .replace(/"/g, "&quot;");
     }
 
-    function handleLogin(e) {
+    async function syncCredsFromCloud() {
+      try {
+        const doc = await db.collection(CONFIG_DOC[0]).doc(CONFIG_DOC[1]).get();
+        if (doc.exists) {
+          const d = doc.data();
+          if (d.adminEmail && d.adminPass) {
+            adminEmail = String(d.adminEmail).trim().toLowerCase();
+            adminPass = String(d.adminPass).trim();
+            localStorage.setItem(LOCAL_AUTH_KEY, JSON.stringify({ email: adminEmail, pass: adminPass }));
+          }
+          siteData = {
+            ...siteData,
+            ...d,
+            highlights: Array.isArray(d.highlights) && d.highlights.length
+              ? d.highlights.map(h => ({ ...h, stories: Array.isArray(h.stories) ? [...h.stories] : [] }))
+              : siteData.highlights
+          };
+        }
+      } catch (err) {}
+    }
+
+    syncCredsFromCloud();
+
+    async function handleLogin(e) {
       e.preventDefault();
+      await syncCredsFromCloud();
       const email = document.getElementById("emailInput").value.trim().toLowerCase();
       const pass = document.getElementById("passwordInput").value.trim();
       const err = document.getElementById("loginError");
 
-      if (email === atob(_A) && pass === atob(_B)) {
+      if (email === adminEmail && pass === adminPass) {
         err.style.display = "none";
         showDashboard();
       } else {
@@ -509,21 +559,7 @@
     async function showDashboard() {
       document.getElementById("loginView").style.display = "none";
       document.getElementById("dashboardView").style.display = "block";
-
-      try {
-        const doc = await db.collection(CONFIG_DOC[0]).doc(CONFIG_DOC[1]).get();
-        if (doc.exists) {
-          const d = doc.data();
-          siteData = {
-            ...siteData,
-            ...d,
-            highlights: Array.isArray(d.highlights) && d.highlights.length
-              ? d.highlights.map(h => ({ ...h, stories: Array.isArray(h.stories) ? [...h.stories] : [] }))
-              : siteData.highlights
-          };
-        }
-      } catch (err) {}
-
+      await syncCredsFromCloud();
       renderAdminPanels();
       listenReviewsAdmin();
     }
@@ -540,6 +576,8 @@
       document.getElementById("reviewHeadingInput").value = siteData.reviewHeading || "รีวิวทั้งหมดจากลูกค้า♡";
       document.getElementById("footerTextInput").value = siteData.footerText || "Thank you for supporting Puffy Bunny ♡";
       document.getElementById("musicUrlInput").value = siteData.musicUrl || DEFAULT_MUSIC;
+      document.getElementById("newAdminEmail").value = adminEmail;
+      document.getElementById("newAdminPass").value = adminPass;
 
       const hlBox = document.getElementById("highlightsAdminBox");
       hlBox.innerHTML = siteData.highlights.map((hl, hIdx) => {
@@ -650,6 +688,29 @@
       renderAdminPanels();
     }
 
+    async function updateAdminAuth() {
+      const nextEmail = document.getElementById("newAdminEmail").value.trim().toLowerCase();
+      const nextPass = document.getElementById("newAdminPass").value.trim();
+
+      if (!nextEmail || !nextPass) {
+        alert("กรุณากรอกอีเมลและรหัสผ่านให้ครบนะคะ");
+        return;
+      }
+
+      adminEmail = nextEmail;
+      adminPass = nextPass;
+      localStorage.setItem(LOCAL_AUTH_KEY, JSON.stringify({ email: adminEmail, pass: adminPass }));
+
+      try {
+        await db.collection(CONFIG_DOC[0]).doc(CONFIG_DOC[1]).set({
+          adminEmail,
+          adminPass
+        }, { merge: true });
+      } catch (e) {}
+
+      alert("อัปเดตอีเมลและรหัสผ่านแอดมินเรียบร้อยแล้วค่ะ ♡");
+    }
+
     async function saveAllToCloud() {
       const btn = document.getElementById("saveAllBtn");
       btn.disabled = true;
@@ -666,6 +727,8 @@
         reviewHeading: document.getElementById("reviewHeadingInput").value.trim() || "รีวิวทั้งหมดจากลูกค้า♡",
         footerText: document.getElementById("footerTextInput").value.trim() || "Thank you for supporting Puffy Bunny ♡",
         musicUrl: document.getElementById("musicUrlInput").value.trim() || DEFAULT_MUSIC,
+        adminEmail,
+        adminPass,
         highlights: siteData.highlights.map((hl, idx) => ({
           title: (document.getElementById(`hlTitle_${idx}`) ? document.getElementById(`hlTitle_${idx}`).value.trim() : hl.title) || ("Highlight " + (idx + 1)),
           cover: hl.cover || DEFAULT_PROFILE,
